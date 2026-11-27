@@ -11,7 +11,7 @@ Projeto de análise de dados epidemiológicos semanais do [InfoDengue](https://i
 
 1. [Contexto e objetivo](#1-contexto-e-objetivo)
 2. [Dados](#2-dados)
-3. [Fluxo de trabalho](#3-fluxo-de-trabalho)
+3. [Arquitetura do Projeto](#3-arquitetura-do-projeto)
 4. [Hipóteses](#4-hipóteses)
 5. [Limitações](#5-limitações)
 6. [Estrutura do projeto](#6-estrutura-do-projeto)
