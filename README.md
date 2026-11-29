@@ -21,11 +21,11 @@ A análise de 16 anos de dados semanais de dengue (2010 a 2025) em 13 município
 3. [Arquitetura do Projeto](#3-arquitetura-do-projeto)
 4. [Preparação dos dados](#4-preparação-dos-dados)
 5. [Hipóteses](#5-hipóteses)
-6. [Limitações](#7-limitações)
-7. [Estrutura do projeto](#8-estrutura-do-projeto)
-9. [Como reproduzir](#9-como-reproduzir)
-9. [Tecnologias](#10-tecnologias)
-10. [Autor](#12-autor)
+6. [Limitações](#6-limitações)
+7. [Estrutura do projeto](#7-estrutura-do-projeto)
+8. [Como reproduzir](#8-como-reproduzir)
+9. [Tecnologias](#9-tecnologias)
+10. [Autor](#10-autor)
 
 ## 1. Contexto e objetivo
 
