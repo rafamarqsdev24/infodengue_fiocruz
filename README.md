@@ -10,8 +10,8 @@ Projeto de análise de dados epidemiológicos semanais do [InfoDengue](https://i
 
 A análise de 16 anos de dados semanais de dengue (2010 a 2025) em 13 municípios da Baixada Fluminense buscou entender **quando** a doença cresce, **o que** se associa a esse crescimento e **como** ela varia de um ano para o outro.
 
-1. **Sazonalidade clara:** março e abril concentram cerca de 40% dos casos do ano, e em 13 dos 16 anos os meses quentes tiveram mais casos que o esperado.
-2. **A temperatura se antecipa aos casos:** o calor está associado a mais casos cerca de 11 semanas. A umidade não mostrou relação.
+1. **Sazonalidade clara:** março e abril concentram cerca de 40% dos casos do ano, e em 13 dos 16 anos os meses quentes tiveram mais casos que o esperado (indício moderado, com poucos anos).
+2. **A temperatura se antecipa aos casos:** o calor está associado a mais casos cerca de 11 semanas depois (correlação moderada, `rho` = 0.48), mas o p-valor não é conclusivo e parte da relação pode vir só do calendário. A umidade não mostrou relação.
 3. **Variação enorme entre anos:** a incidência anual vai de 16 casos por 100 mil (2021) a 803 (2024), com anos de epidemia e de baixa em blocos de 2 a 3 anos.
 
 ## Índice
@@ -98,10 +98,10 @@ A análise dos dados parte de três hipóteses sobre a dengue na Baixada Flumine
 
 A incidência de dengue na Baixada Fluminense varia ao longo do ano e se concentra nos meses mais quentes e úmidos.
 
-**Resultado: confirmada para o calor; para a umidade, só na aparência.**
+**Resultado: indício moderado para o calor; para a umidade, só na aparência.**
 
 - Março e abril concentram cerca de 40% dos casos do ano. De julho a novembro, a dengue fica em torno de 2% a 3% ao mês.
-- Em 13 dos 16 anos, a parcela de casos nos meses quentes passou do esperado (teste de sinal, p = 0,021).
+- Em 13 dos 16 anos, a parcela de casos nos meses quentes passou do esperado (teste de sinal, p = 0,021). O teste supõe anos independentes, e os anos de epidemia vêm em sequência; com 12 de 16 anos o p seria 0,077, então o resultado é sensível.
 - Para a umidade o teste também passa (16 dos 16 anos), mas o motivo provável é o calendário: ela varia pouco ao longo do ano e coincide com a época de mais casos.
 - O pico de casos não cai nos meses mais quentes (janeiro e fevereiro), e sim 1 a 2 meses depois.
 
@@ -109,29 +109,32 @@ A incidência de dengue na Baixada Fluminense varia ao longo do ano e se concent
 
 Semanas mais quentes e úmidas são seguidas por semanas com mais casos.
 
-**Resultado: parcial. Vale para a temperatura, não para a umidade.**
+**Resultado: parcial. Indício para a temperatura, não para a umidade.**
 
 - A temperatura tem correlação moderada com a incidência das semanas seguintes (Spearman), que chega ao máximo com 11 semanas de atraso (`rho` = 0.48), ou seja, cerca de 2 a 3 meses depois.
 - A umidade não mostra relação (`rho` = 0.05, p = 0.19).
-- O p-valor da temperatura é exagerado, então vale mais o tamanho da correlação e o formato da curva.
+- O p-valor da temperatura não é conclusivo: semanas seguidas se parecem, o atraso foi escolhido entre 21 opções e calor e dengue seguem o mesmo ciclo anual. Vale mais o tamanho da correlação e o formato da curva.
+- Sem a temperatura de Mesquita e sem as linhas de clima preenchidas, o resultado não muda (`rho` = 0.48 nas três versões).
 
 ### H3: Evolução temporal
 
 A incidência de dengue na Baixada Fluminense varia muito de um ano para outro, alternando anos de epidemia com anos de baixa incidência.
 
-**Resultado: confirmada.**
+**Resultado: confirmada pelos números.**
 
 - A incidência anual vai de 16 casos por 100 mil em 2021 a 803 em 2024, uma diferença de mais de 50 vezes.
-- O Kruskal-Wallis rejeita que os 16 anos tenham a mesma incidência.
+- O Kruskal-Wallis aponta na mesma direção, mas o p-valor não é conclusivo, porque as semanas de um mesmo ano se parecem.
 - Epidemias e anos de baixa vêm em blocos de 2 a 3 anos, e não alternados um a um.
 
 ## 6. Limitações
 
 - Casos estimados, incidência e outros indicadores do InfoDengue são produzidos por metodologias epidemiológicas e podem diferir de contagens observadas.
 - Os dados das semanas recentes podem ser revisados devido ao atraso nas notificações.
-- A disponibilidade e o preenchimento das variáveis climáticas podem variar; as decisões de tratamento devem ser consideradas na interpretação dos resultados. O preenchimento usa o clima típico da estação, e não o clima real das semanas sem dado. A temperatura de Mesquita é uma estimativa, e não uma medição.
+- A disponibilidade e o preenchimento das variáveis climáticas podem variar; as decisões de tratamento devem ser consideradas na interpretação dos resultados. O preenchimento usa o clima típico da estação, e não o clima real das semanas sem dado. A temperatura de Mesquita é uma estimativa, e não uma medição; refiz a correlação da H2 sem essa substituição e sem o preenchimento, e o resultado não mudou.
 - A incidência da região é a média simples da incidência dos 13 municípios, sem ponderar pela população.
 - Temperatura e dengue têm ciclo anual, então parte da correlação da H2 pode vir só do calendário.
+- Semanas seguidas e anos em sequência não são independentes, então os p-valores do teste de sinal (H1), da correlação (H2) e do Kruskal-Wallis (H3) não são conclusivos.
+- O melhor atraso da H2 foi escolhido entre 21 opções, o que deixa o p-valor desse atraso otimista.
 - Associações observadas não demonstram, por si só, uma relação causal.
 - Este é um projeto acadêmico, não uma ferramenta de vigilância em saúde.
 
